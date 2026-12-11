@@ -1,0 +1,21 @@
+{
+  "name": "RajKaj Offline Font Converter",
+  "short_name": "RajKaj Convert",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#edf3f9",
+  "theme_color": "#174a7e",
+  "icons": [
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
