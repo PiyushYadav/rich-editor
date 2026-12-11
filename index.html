@@ -11,6 +11,7 @@
   <link rel="apple-touch-icon" href="icon-180.png">
   <title>RajKaj Offline Font Converter</title>
   <link rel="stylesheet" href="app.css">
+  <script>try{const t=localStorage.getItem("rajkaj-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){}</script>
 </head>
 <body>
 <div id="passwordOverlay" class="password-overlay">
@@ -22,15 +23,18 @@
   </div>
 </div>
 
-<header><div class="eyebrow">OFFLINE TOOL</div><h1>RajKaj Font Converter</h1><p>DevLys 010 ↔ Unicode / Mangal</p></header>
+<header>
+  <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false"><span id="themeIcon" aria-hidden="true">☾</span><span id="themeLabel">Dark</span></button>
+  <div class="eyebrow">OFFLINE TOOL</div><h1>RajKaj Font Converter</h1><p>DevLys 010 ↔ Unicode / Mangal</p>
+</header>
 <main>
   <section class="card">
-    <div class="label-row"><label for="legacy_text">DevLys 010 text</label><div class="label-actions"><button type="button" class="expand-btn" data-expand="legacy_text">Expand</button><button type="button" class="rich-btn" data-rich="legacy_text">Rich editor</button></div></div>
+    <div class="label-row"><label for="legacy_text">DevLys 010 text</label><button type="button" class="expand-btn" data-expand="legacy_text">Expand</button></div>
     <textarea id="legacy_text" spellcheck="false" placeholder="nsoY;kl 010 QksaV ;gk¡ Hkjsa" oninput="updateCount()"></textarea>
     <div class="row"><button id="toUnicode">Convert to Unicode ↓</button><button class="quiet" data-copy="legacy_text">Copy</button></div>
   </section>
   <section class="card">
-    <div class="label-row"><label for="unicode_text">Unicode / Mangal text</label><div class="label-actions"><button type="button" class="expand-btn" data-expand="unicode_text">Expand</button><button type="button" class="rich-btn" data-rich="unicode_text">Rich editor</button></div></div>
+    <div class="label-row"><label for="unicode_text">Unicode / Mangal text</label><button type="button" class="expand-btn" data-expand="unicode_text">Expand</button></div>
     <textarea id="unicode_text" lang="hi" placeholder="यूनिकोड/मंगल फोंट यहाँ भरें" oninput="updateCount()"></textarea>
     <div class="row"><button id="toLegacy">Convert to DevLys ↑</button><button class="quiet" data-copy="unicode_text">Copy</button></div>
   </section>
@@ -52,46 +56,12 @@
         <span>Text size</span>
         <button type="button" data-size="18">S</button><button type="button" data-size="22" class="active">M</button><button type="button" data-size="28">L</button><button type="button" data-size="34">XL</button>
       </div>
-      <div class="format-control" role="group" aria-label="Text formatting">
-        <span>Format</span>
-        <button type="button" id="editorBold" class="format-btn" aria-pressed="false" title="Bold"><strong>B</strong></button>
-        <button type="button" class="format-btn active" data-align="left" aria-pressed="true" title="Align left">Left</button>
-        <button type="button" class="format-btn" data-align="center" aria-pressed="false" title="Align center">Center</button>
-        <button type="button" class="format-btn" data-align="right" aria-pressed="false" title="Align right">Right</button>
-        <button type="button" class="format-btn" data-align="justify" aria-pressed="false" title="Justify">Justify</button>
-      </div>
       <div class="editor-actions">
         <button type="button" id="editorConvert">Convert</button>
         <button type="button" id="editorCopy" class="quiet">Copy</button>
         <button type="button" id="editorClear" class="quiet danger">Clear</button>
       </div>
       <div id="editorCount" class="editor-count" aria-live="polite">Characters: 0</div>
-    </div>
-  </div>
-</div>
-
-<div id="richOverlay" class="editor-overlay rich-overlay" aria-hidden="true">
-  <div class="editor-shell">
-    <div class="editor-topbar">
-      <button type="button" id="richClose" class="editor-link">Close</button>
-      <strong id="richTitle">Rich Editor</strong>
-      <button type="button" id="richDone" class="editor-link">Done</button>
-    </div>
-    <div class="rich-toolbar" role="toolbar" aria-label="Rich text formatting">
-      <button type="button" id="richBold" aria-label="Bold selected text" title="Bold selected text"><strong>B</strong></button>
-      <button type="button" data-rich-align="left" aria-label="Align left">Left</button>
-      <button type="button" data-rich-align="center" aria-label="Align center">Center</button>
-      <button type="button" data-rich-align="right" aria-label="Align right">Right</button>
-      <button type="button" data-rich-align="justify" aria-label="Justify">Justify</button>
-    </div>
-    <div id="richEditor" class="rich-editor" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="false" data-placeholder="Type or paste text here"></div>
-    <div class="editor-controls rich-controls">
-      <div class="editor-actions">
-        <button type="button" id="richConvert">Convert</button>
-        <button type="button" id="richCopy" class="quiet">Copy text</button>
-        <button type="button" id="richClear" class="quiet danger">Clear</button>
-      </div>
-      <div id="richCount" class="editor-count" aria-live="polite">Words: 0 | Characters: 0</div>
     </div>
   </div>
 </div>

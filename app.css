@@ -85,16 +85,8 @@
     margin-bottom: 0 !important;
 }
 
-/* Large editor formatting controls */
-.format-control{display:flex;align-items:center;gap:6px;min-width:0}
-.format-control span{font-size:13px;margin-right:auto;color:#52677b}
-.format-control button{min-width:42px;min-height:36px;padding:7px 8px!important;background:#e5edf5;color:#173b5b;font-size:12px!important}
-.format-control button.active{background:#185e96;color:#fff}
-#fullEditor{font-weight:400;text-align:left}
-@media (max-width:390px){.format-control{gap:4px}.format-control span{display:none}.format-control button{flex:1 1 0;min-width:0;padding:7px 3px!important;font-size:11px!important}}
-@media (prefers-color-scheme:dark){.format-control span{color:#b4c3d0}.format-control button{background:#2b4154;color:#fff}.format-control button.active{background:#2878b5;color:#fff}}
 
-/* Separate rich-text editor */
-.label-actions{display:flex;gap:6px;align-items:center}.rich-btn{padding:7px 10px;font-size:13px;background:#dcebdd;color:#18552b}.rich-overlay{z-index:9100}.rich-toolbar{display:flex;gap:6px;padding:8px 10px;background:#fff;border-bottom:1px solid #c9d5e0;overflow-x:auto}.rich-toolbar button{flex:1 0 auto;min-width:52px;padding:8px 10px;background:#e5edf5;color:#173b5b;font-size:12px}.rich-toolbar button:first-child{min-width:42px;font-size:16px}.rich-editor{width:100%;height:100%;min-height:0;overflow:auto;padding:16px;font-size:22px;line-height:1.6;background:#fbfdff;color:#111;white-space:pre-wrap;overflow-wrap:anywhere;outline:none}.rich-editor:empty:before{content:attr(data-placeholder);color:#8190a0;pointer-events:none}.rich-editor:focus{box-shadow:inset 0 0 0 3px #65aee5}.rich-controls{grid-template-rows:auto auto}.rich-editor.legacy-font{font-family:"DevLys 010",sans-serif!important}
-@media(max-width:390px){.label-actions{gap:4px}.expand-btn,.rich-btn{padding:7px 8px;font-size:12px}.rich-toolbar{gap:4px}.rich-toolbar button{min-width:48px;padding:7px 6px;font-size:11px}}
-@media(prefers-color-scheme:dark){.rich-toolbar{background:#132231;border-color:#405a70}.rich-toolbar button{background:#2b4154;color:#fff}.rich-editor{background:#0b1722;color:#fff}.rich-btn{background:#294b36;color:#fff}}
+/* Manual light/dark theme switch */
+header{position:relative}.theme-toggle{position:absolute;top:calc(16px + env(safe-area-inset-top));right:16px;display:flex;align-items:center;gap:6px;padding:8px 11px;background:#ffffff20;border:1px solid #ffffff50;color:#fff;font-size:13px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}.theme-toggle:focus-visible{outline-color:#fff}.theme-toggle span:first-child{font-size:17px;line-height:1}
+html[data-theme="dark"],html[data-theme="dark"] body{background:#08111b;color:#e8f0f7;color-scheme:dark}html[data-theme="dark"] header{background:linear-gradient(135deg,#071d32,#123f63)}html[data-theme="dark"] .card{background:#111f2c;box-shadow:0 6px 24px #00000055}html[data-theme="dark"] textarea{background:#091722;color:#f1f6fa;border-color:#3a5368}html[data-theme="dark"] textarea::placeholder{color:#8799a8}html[data-theme="dark"] .expand-btn,html[data-theme="dark"] button.quiet,html[data-theme="dark"] button.small{background:#263b4d;color:#eef6fc}html[data-theme="dark"] .toolbar span{color:#a8bac9}html[data-theme="dark"] #status{color:#74d7a4}html[data-theme="dark"] details{background:#111f2c;color:#e8f0f7}html[data-theme="dark"] .editor-shell{background:#08111b}html[data-theme="dark"] .editor-topbar{background:#0d263b;border-color:#30495d}html[data-theme="dark"] .editor-controls{background:#111f2c;border-color:#30495d}html[data-theme="dark"] .size-control span,html[data-theme="dark"] .editor-count{color:#a8bac9}html[data-theme="dark"] .size-control button{background:#263b4d;color:#eef6fc}html[data-theme="dark"] .size-control button.active{background:#2878b5;color:#fff}html[data-theme="dark"] .password-overlay{background:#07101acc}html[data-theme="dark"] .password-card{background:#111f2c;color:#e8f0f7}html[data-theme="dark"] .password-card input{background:#091722;color:#fff;border-color:#3a5368}
+@media(max-width:390px){.theme-toggle{right:12px;padding:7px 9px}.theme-toggle #themeLabel{display:none}}
