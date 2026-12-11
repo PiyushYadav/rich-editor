@@ -1,0 +1,100 @@
+@font-face{font-family:"DevLys 010";src:url("DevLys010.woff2") format("woff2"),url("DevLys010.woff") format("woff"),url("DevLys010.ttf") format("truetype");font-weight:normal;font-style:normal;font-display:block}
+*{box-sizing:border-box}html{background:#edf3f9}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#14263a;background:#edf3f9;min-height:100vh}body.editor-open{overflow:hidden}header{padding:calc(22px + env(safe-area-inset-top)) 18px 22px;background:linear-gradient(135deg,#123b68,#1e6ca8);color:#fff}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;opacity:.75}h1{font-size:25px;margin:6px 0 2px}header p{margin:0;opacity:.82}main{max-width:760px;margin:auto;padding:16px 14px calc(24px + env(safe-area-inset-bottom))}.card{background:#fff;border-radius:18px;padding:14px;margin-bottom:14px;box-shadow:0 6px 24px #153d6318}.label-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px}label{font-weight:750}.expand-btn{padding:7px 10px;font-size:13px;background:#e5edf5;color:#173b5b}textarea{width:100%;min-height:190px;border:1px solid #b9c9d8;border-radius:13px;padding:13px;font-size:20px;line-height:1.55;background:#fbfdff;color:#111;resize:vertical}#legacy_text,.legacy-font{font-family:"DevLys 010",sans-serif!important}.row{display:grid;grid-template-columns:1fr auto;gap:9px;margin-top:10px}button{border:0;border-radius:11px;background:#185e96;color:white;padding:12px 14px;font-weight:750;font-size:15px;touch-action:manipulation}button:active{transform:scale(.98)}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #65aee5;outline-offset:2px}button.quiet,button.small{background:#e5edf5;color:#173b5b}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 2px 14px}.toolbar span{margin-right:auto;font-size:13px;color:#52677b}.small{padding:8px 11px;font-size:13px}.danger{color:#8f2730!important}#status{min-height:20px;text-align:center;color:#12633d;font-weight:650;font-size:13px}details{background:#dfeaf4;border-radius:12px;padding:12px 14px;font-size:14px}summary{font-weight:750}.password-overlay{position:fixed;inset:0;background:#123b68;display:flex;align-items:center;justify-content:center;z-index:10000;padding:20px}.password-card{background:white;padding:20px;border-radius:14px;width:320px;max-width:100%;text-align:center}.password-card input{width:100%;padding:12px;margin:10px 0;border:1px solid #b9c9d8;border-radius:10px;font-size:17px}.password-card button{width:100%}.error{color:#a6232d;min-height:20px}.editor-overlay{position:fixed;inset:0;z-index:9000;background:#edf3f9;display:none;height:100vh;height:100dvh}.editor-overlay.open{display:block}.editor-shell{height:var(--app-height,100dvh);min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding-top:env(safe-area-inset-top);background:#edf3f9}.editor-topbar{display:grid;grid-template-columns:70px 1fr 70px;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #c9d5e0;background:#fff}.editor-topbar strong{text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.editor-link{background:transparent;color:#185e96;padding:8px 4px}.full-editor{display:block;width:100%;height:100%;min-height:0;border:0;border-radius:0;resize:none;padding:16px;font-size:22px;line-height:1.6;background:#fbfdff}.editor-controls{background:#fff;border-top:1px solid #c9d5e0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;gap:9px}.size-control{display:flex;align-items:center;gap:7px}.size-control span{font-size:13px;margin-right:auto;color:#52677b}.size-control button{padding:7px 11px;background:#e5edf5;color:#173b5b;font-size:13px}.size-control button.active{background:#185e96;color:#fff}.editor-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.editor-count{text-align:center;color:#52677b;font-size:13px}
+@media(max-height:520px){.editor-controls{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom));gap:5px}.size-control{display:none}.editor-actions button{padding:9px}.full-editor{padding:10px;line-height:1.45}}
+@media(prefers-color-scheme:dark){html,body,.editor-overlay,.editor-shell{background:#09131d;color:#eef6ff}.card,.editor-topbar,.editor-controls,.password-card{background:#132231}.password-card{color:#eef6ff}textarea,.full-editor,.password-card input{background:#0b1722;color:#fff;border-color:#405a70}.toolbar span,.editor-count,.size-control span{color:#b4c3d0}details{background:#162b3c}button.quiet,button.small,.expand-btn,.size-control button{background:#2b4154;color:#fff}.editor-topbar,.editor-controls{border-color:#405a70}}
+/* Comfortable compact editor action buttons */
+.row,
+.editor-actions {
+    display: flex !important;
+    flex-wrap: nowrap;
+    gap: 7px !important;
+}
+
+.row button,
+.editor-actions button {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 42px;
+    padding: 10px 6px !important;
+    border-radius: 9px;
+    font-size: 13px !important;
+    line-height: 1.2;
+    white-space: normal;
+}
+
+/* Give the Convert button slightly more space */
+.row button[id^="to"],
+.editor-actions #editorConvert {
+    flex-grow: 1.35;
+}
+
+/* Make Copy, Paste and Clear slightly narrower */
+.row .quiet,
+.editor-actions .quiet {
+    flex-grow: 0.9;
+}
+
+/* Keep the full-screen control area compact but comfortable */
+.editor-controls {
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom)) !important;
+    gap: 7px !important;
+}
+
+.editor-count {
+    font-size: 12px !important;
+}
+
+.size-control button {
+    min-height: 36px;
+    padding: 7px 10px !important;
+    font-size: 12px !important;
+}
+
+/* Comfortable layout on narrow phones */
+@media (max-width: 390px) {
+    .row,
+    .editor-actions {
+        gap: 5px !important;
+    }
+
+    .row button,
+    .editor-actions button {
+        min-height: 40px;
+        padding: 9px 4px !important;
+        font-size: 12px !important;
+    }
+}
+
+.editor-controls {
+    padding-top: 6px !important;
+    padding-right: 10px !important;
+    padding-bottom: max(4px, env(safe-area-inset-bottom)) !important;
+    padding-left: 10px !important;
+    gap: 4px !important;
+}
+
+.editor-count {
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    line-height: 1.1;
+    font-size: 12px !important;
+}
+
+.editor-controls > :last-child {
+    margin-bottom: 0 !important;
+}
+
+/* Large editor formatting controls */
+.format-control{display:flex;align-items:center;gap:6px;min-width:0}
+.format-control span{font-size:13px;margin-right:auto;color:#52677b}
+.format-control button{min-width:42px;min-height:36px;padding:7px 8px!important;background:#e5edf5;color:#173b5b;font-size:12px!important}
+.format-control button.active{background:#185e96;color:#fff}
+#fullEditor{font-weight:400;text-align:left}
+@media (max-width:390px){.format-control{gap:4px}.format-control span{display:none}.format-control button{flex:1 1 0;min-width:0;padding:7px 3px!important;font-size:11px!important}}
+@media (prefers-color-scheme:dark){.format-control span{color:#b4c3d0}.format-control button{background:#2b4154;color:#fff}.format-control button.active{background:#2878b5;color:#fff}}
+
+/* Separate rich-text editor */
+.label-actions{display:flex;gap:6px;align-items:center}.rich-btn{padding:7px 10px;font-size:13px;background:#dcebdd;color:#18552b}.rich-overlay{z-index:9100}.rich-toolbar{display:flex;gap:6px;padding:8px 10px;background:#fff;border-bottom:1px solid #c9d5e0;overflow-x:auto}.rich-toolbar button{flex:1 0 auto;min-width:52px;padding:8px 10px;background:#e5edf5;color:#173b5b;font-size:12px}.rich-toolbar button:first-child{min-width:42px;font-size:16px}.rich-editor{width:100%;height:100%;min-height:0;overflow:auto;padding:16px;font-size:22px;line-height:1.6;background:#fbfdff;color:#111;white-space:pre-wrap;overflow-wrap:anywhere;outline:none}.rich-editor:empty:before{content:attr(data-placeholder);color:#8190a0;pointer-events:none}.rich-editor:focus{box-shadow:inset 0 0 0 3px #65aee5}.rich-controls{grid-template-rows:auto auto}.rich-editor.legacy-font{font-family:"DevLys 010",sans-serif!important}
+@media(max-width:390px){.label-actions{gap:4px}.expand-btn,.rich-btn{padding:7px 8px;font-size:12px}.rich-toolbar{gap:4px}.rich-toolbar button{min-width:48px;padding:7px 6px;font-size:11px}}
+@media(prefers-color-scheme:dark){.rich-toolbar{background:#132231;border-color:#405a70}.rich-toolbar button{background:#2b4154;color:#fff}.rich-editor{background:#0b1722;color:#fff}.rich-btn{background:#294b36;color:#fff}}
