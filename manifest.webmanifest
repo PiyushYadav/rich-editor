@@ -1,21 +1,26 @@
 {
+  "id": "./",
   "name": "RajKaj Offline Font Converter",
   "short_name": "RajKaj Convert",
-  "start_url": "./index.html",
+  "description": "Offline DevLys 010 and Unicode/Mangal font converter",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#edf3f9",
   "theme_color": "#174a7e",
+  "background_color": "#f4f7fb",
+  "prefer_related_applications": false,
   "icons": [
     {
-      "src": "icon-180.png",
-      "sizes": "180x180",
-      "type": "image/png"
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
       "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
