@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "RajyaKaryaHindi Offline Font Converter",
+  "short_name": "RajyaKaryaHindi",
+  "description": "Offline DevLys 010 and Unicode/Mangal font converter",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#113b66",
+  "background_color": "#edf3f9",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
